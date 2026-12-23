@@ -3,419 +3,809 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shiv Travels — Curated Holidays, Flights &amp; Stays</title>
-  <meta name="description" content="Shiv Travels plans domestic and international trips, flights, and hotel stays directly on WhatsApp with transparent pricing and 24/7 support." />
+  <title>SHIV TRAVELS | Luxury Tours, Flights, Hotels &amp; Online Booking Desk</title>
+  <meta name="description" content="Official booking desk of Shiv Travels: Curated domestic and international holiday packages, instant flight &amp; hotel reservations, honeymoon escapes, and 24/7 WhatsApp travel support." />
+  <meta name="keywords" content="Shiv Travels, Online Booking, Travel Agency, Tour Packages, Domestic Tours, International Holidays, Flights, Hotels, Honeymoon Packages, Maldives, Dubai, Kashmir, Rajasthan" />
 
+  <!-- Favicon -->
   <link rel="icon" type="image/jpeg" href="images/shiv-travels-logo.jpg" />
 
-  <!-- Clean modern fonts -->
+  <!-- Google Fonts: Outfit, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=minimal-teal-v2" />
+  <!-- Stylesheet (Luxury Light Gold Theme) -->
+  <link rel="stylesheet" href="style.css?v=travel-gold-v1" />
 </head>
-<body>
+<body style="background-color: #faf8f5; color: #1e1b18;">
 
-  <!-- Minimal Sticky Header -->
+  <!-- Ambient Background Glow Accents -->
+  <div class="ambient-glow glow-top-left" aria-hidden="true"></div>
+  <div class="ambient-glow glow-top-right" aria-hidden="true"></div>
+  <div class="ambient-glow glow-center" aria-hidden="true"></div>
+  <div class="cyber-grid-overlay" aria-hidden="true"></div>
+
+  <!-- Top Announcement Offer Bar -->
+  <div class="top-announcement-bar">
+    <div class="container announcement-inner">
+      <span class="announcement-pill">LIMITED TIME OFFER</span>
+      <span class="announcement-text">
+        ✈️ <strong>SHIV TRAVELS:</strong> Get <strong>10% OFF</strong> on all Domestic Tours, International Packages &amp; Flight Bookings! 24/7 Active Support.
+      </span>
+      <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="announcement-link">
+        Claim 10% OFF on WhatsApp &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Sticky Luxury Header -->
   <header id="siteHeader">
     <div class="nav container">
-      <a class="brand" href="#" aria-label="Shiv Travels Home">
-        <img src="images/shiv-travels-logo.jpg" alt="Shiv Travels" class="brand-logo" />
-        <span class="brand-name">Shiv Travels</span>
+      <a class="brand" href="#" title="Shiv Travels Online Book">
+        <img src="images/shiv-travels-logo.jpg" alt="Shiv Travels Logo" class="brand-logo-img" />
+        <span class="brand-text">SHIV<span class="brand-highlight">TRAVELS</span></span>
+        <span class="brand-tag">ONLINE BOOK</span>
       </a>
 
-      <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#destinations" class="nav-link">Destinations</a>
-        <a href="#planner" class="nav-link">Estimate</a>
+      <nav class="desktop-nav" id="desktopNav">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#poster-offer" class="nav-link">Special Offer</a>
+        <a href="#pillars" class="nav-link">Services</a>
+        <a href="#works" class="nav-link">Destinations</a>
+        <a href="#arsenal" class="nav-link">Hotspots</a>
+        <a href="#estimator" class="nav-link">Estimator</a>
         <a href="#faq" class="nav-link">FAQ</a>
-        <a href="#contact" class="nav-link">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a class="nav-cta" href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer">
-          WhatsApp
+        <a class="top-cta-btn" href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" id="headerWhatsAppBtn">
+          <span class="wa-icon-mini">💬</span>
+          <span>WhatsApp Book</span>
+          <span class="badge-pulse"></span>
         </a>
-        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
-          <span></span><span></span>
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Menu -->
+    <!-- Mobile Drawer Menu -->
     <div class="mobile-drawer" id="mobileDrawer">
       <nav class="mobile-nav-links">
-        <a href="#services" class="m-link">Services</a>
-        <a href="#destinations" class="m-link">Destinations</a>
-        <a href="#planner" class="m-link">Estimate</a>
+        <a href="#about" class="m-link">About</a>
+        <a href="#pillars" class="m-link">Travel Services</a>
+        <a href="#works" class="m-link">Featured Destinations</a>
+        <a href="#arsenal" class="m-link">Hotspots &amp; Essentials</a>
+        <a href="#process" class="m-link">How It Works</a>
+        <a href="#estimator" class="m-link">Trip Estimator</a>
         <a href="#faq" class="m-link">FAQ</a>
-        <a href="#contact" class="m-link">Contact</a>
+        <a href="#contact" class="m-link">Get In Touch</a>
       </nav>
-      <a class="btn btn-primary btn-full" href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer">
-        Book on WhatsApp
-      </a>
+      <div class="mobile-drawer-footer">
+        <a class="btn primary full" href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer">
+          💬 Start Booking on WhatsApp
+        </a>
+      </div>
     </div>
   </header>
 
   <main>
 
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Shiv Travels · Online Booking</p>
-          <h1 class="hero-title">Thoughtful journeys, simply planned.</h1>
-          <p class="hero-subtitle">
-            Domestic and international holidays, flights, and hotel stays arranged directly on WhatsApp — clear pricing, custom itineraries, and 24/7 support.
-          </p>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="about">
+      <div class="container hero-container">
 
-          <div class="hero-actions">
-            <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Chat on WhatsApp
-            </a>
-            <a href="#destinations" class="btn btn-secondary">
-              Explore trips
-            </a>
-          </div>
-
-          <div class="hero-meta">
-            <span>Custom itineraries</span>
-            <span class="sep">·</span>
-            <span>No hidden fees</span>
-            <span class="sep">·</span>
-            <span>Flat 10% welcome offer</span>
-          </div>
-        </div>
-
-        <div class="hero-media">
-          <img
-            src="images/portfolio-international.jpg"
-            alt="Maldives overwater villas at sunset"
-            class="hero-img"
-            loading="eager"
-          />
-        </div>
-      </div>
-
-      <!-- Quiet Stats Bar -->
-      <div class="container">
-        <div class="stats-row">
-          <div class="stat-item">
-            <div class="stat-val">1,500+</div>
-            <div class="stat-label">Happy travelers</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-val">80+</div>
-            <div class="stat-label">Destinations</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-val">4.9 / 5</div>
-            <div class="stat-label">Average rating</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-val">24/7</div>
-            <div class="stat-label">WhatsApp support</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Services</p>
-          <h2 class="section-title">Everything handled in one chat</h2>
-          <p class="section-desc">Simple, dependable booking for leisure, family, and honeymoon travel.</p>
-        </div>
-
-        <div class="grid-3">
-          <article class="card service-card">
-            <div class="card-index">01</div>
-            <h3>India &amp; Heritage Tours</h3>
-            <p class="card-text">Curated stays, private cars, and relaxed sightseeing across India.</p>
-            <ul class="clean-list">
-              <li>Rajasthan, Kashmir &amp; Himachal</li>
-              <li>Kerala backwaters, Goa &amp; Andamans</li>
-              <li>Spiritual &amp; pilgrimage yatras</li>
-            </ul>
-            <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="text-link">
-              Inquire on WhatsApp &rarr;
-            </a>
-          </article>
-
-          <article class="card service-card">
-            <div class="card-index">02</div>
-            <h3>International Holidays</h3>
-            <p class="card-text">Complete overseas packages with visas, stays, and airport transfers.</p>
-            <ul class="clean-list">
-              <li>Maldives, Bali &amp; Thailand</li>
-              <li>Dubai, Singapore &amp; Vietnam</li>
-              <li>Europe multi-city routes</li>
-            </ul>
-            <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="text-link">
-              Inquire on WhatsApp &rarr;
-            </a>
-          </article>
-
-          <article class="card service-card">
-            <div class="card-index">03</div>
-            <h3>Flights, Hotels &amp; Cabs</h3>
-            <p class="card-text">Direct fares, verified stays, and smooth pickups without portal clutter.</p>
-            <ul class="clean-list">
-              <li>Domestic &amp; international flights</li>
-              <li>Boutique 4-star &amp; 5-star stays</li>
-              <li>Airport transfers &amp; group bookings</li>
-            </ul>
-            <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="text-link">
-              Check best fare &rarr;
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- DESTINATIONS -->
-    <section class="section section-alt" id="destinations">
-      <div class="container">
-        <div class="section-head head-row">
-          <div>
-            <p class="eyebrow">Destinations</p>
-            <h2 class="section-title">Popular trips</h2>
-          </div>
-
-          <div class="filter-tabs" role="tablist" aria-label="Filter destinations">
-            <button class="filter-tab active" data-filter="all" role="tab">All</button>
-            <button class="filter-tab" data-filter="domestic" role="tab">India</button>
-            <button class="filter-tab" data-filter="international" role="tab">International</button>
-            <button class="filter-tab" data-filter="flights" role="tab">Flights &amp; Stays</button>
-          </div>
-        </div>
-
-        <div class="grid-3 destinations-grid" id="portfolioGrid">
-
-          <article class="dest-card" data-category="domestic">
-            <button type="button" class="dest-media quick-view-btn" data-modal="modal-p1" aria-label="View Royal Rajasthan itinerary">
-              <img src="images/portfolio-domestic.jpg" alt="Udaipur Lake Pichola palace at golden hour" loading="lazy" />
-            </button>
-            <div class="dest-body">
-              <div class="dest-meta">
-                <span>India · 5N / 6D</span>
-                <span class="price">From ₹18,999</span>
+        <!-- Hero Visual / Official Offer Poster Card (Placed First) -->
+        <div class="hero-visual-card" id="poster-offer">
+          <div class="glass-window-frame poster-frame">
+            <div class="window-topbar">
+              <div class="window-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
               </div>
-              <h3>Royal Rajasthan</h3>
-              <p>Udaipur, Jaipur, and Jodhpur with heritage stays and private car.</p>
-              <button type="button" class="text-link quick-view-btn" data-modal="modal-p1">View details &rarr;</button>
+              <div class="window-title">shiv_travels_official_poster.jpg</div>
+              <div class="window-badge badge-gold-glow">🎁 10% OFF OFFER</div>
             </div>
-          </article>
 
-          <article class="dest-card" data-category="international">
-            <button type="button" class="dest-media quick-view-btn" data-modal="modal-p2" aria-label="View Maldives itinerary">
-              <img src="images/portfolio-international.jpg" alt="Maldives overwater villas" loading="lazy" />
-            </button>
-            <div class="dest-body">
-              <div class="dest-meta">
-                <span>International · 4N / 5D</span>
-                <span class="price">From ₹64,999</span>
+            <div class="visual-image-wrapper poster-wrapper">
+              <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="poster-anchor" title="Shiv Travels - Claim 10% OFF on WhatsApp">
+                <img
+                  src="images/shiv-travels-poster.jpg"
+                  alt="Shiv Travels Online Booking - Flat 10% OFF Limited Time Offer Poster, 24/7 Support"
+                  class="hero-poster-showcase-img"
+                  loading="eager"
+                />
+                <div class="poster-hover-glass">
+                  <span class="poster-hover-cta">💬 Tap To Claim 10% OFF on WhatsApp ↗</span>
+                </div>
+              </a>
+
+              <!-- Floating Live Badges on Poster (positioned in clean corners) -->
+              <div class="float-badge fb-top-left">
+                <div class="fb-icon">⚡</div>
+                <div class="fb-text">
+                  <span class="fb-label">Concierge</span>
+                  <span class="fb-value">24/7 Support</span>
+                </div>
               </div>
-              <h3>Maldives Escape</h3>
-              <p>Overwater villa stay with transfers, meals, and honeymoon touches.</p>
-              <button type="button" class="text-link quick-view-btn" data-modal="modal-p2">View details &rarr;</button>
-            </div>
-          </article>
 
-          <article class="dest-card" data-category="domestic">
-            <button type="button" class="dest-media quick-view-btn" data-modal="modal-p3" aria-label="View Kashmir itinerary">
-              <img src="images/portfolio-mountain.jpg" alt="Snow-capped Himalayan peaks and alpine lake" loading="lazy" />
-            </button>
-            <div class="dest-body">
-              <div class="dest-meta">
-                <span>India · 5N / 6D</span>
-                <span class="price">From ₹21,499</span>
+              <div class="float-badge fb-top-right">
+                <div class="fb-icon">🎁</div>
+                <div class="fb-text">
+                  <span class="fb-label">Discount</span>
+                  <span class="fb-value">10% OFF Live</span>
+                </div>
               </div>
-              <h3>Kashmir &amp; Gulmarg</h3>
-              <p>Dal Lake houseboat, Shikara ride, and scenic mountain valleys.</p>
-              <button type="button" class="text-link quick-view-btn" data-modal="modal-p3">View details &rarr;</button>
             </div>
-          </article>
 
-          <article class="dest-card" data-category="flights">
-            <button type="button" class="dest-media quick-view-btn" data-modal="modal-p4" aria-label="View Coastal Flight Combo">
-              <img src="images/portfolio-flights-hotels.jpg" alt="Cliffside coastal resort overlooking turquoise sea" loading="lazy" />
-            </button>
-            <div class="dest-body">
-              <div class="dest-meta">
-                <span>Combo · 3N / 4D</span>
-                <span class="price">Save up to 22%</span>
-              </div>
-              <h3>Goa Resort + Flights</h3>
-              <p>Round-trip flights paired with coastal stays and airport pickup.</p>
-              <button type="button" class="text-link quick-view-btn" data-modal="modal-p4">View details &rarr;</button>
+            <!-- Trust strip directly beneath poster so artwork stays unobstructed -->
+            <div class="poster-badges-strip">
+              <span>✈️ Best Fare Guarantee</span>
+              <span>🛡️ Instant Confirmation</span>
+              <span>🔥 Limited Time Offer</span>
             </div>
-          </article>
 
-          <article class="dest-card" data-category="international">
-            <button type="button" class="dest-media quick-view-btn" data-modal="modal-p5" aria-label="View Dubai itinerary">
-              <img src="images/portfolio-international.jpg" alt="International holiday escape" loading="lazy" />
-            </button>
-            <div class="dest-body">
-              <div class="dest-meta">
-                <span>International · 4N / 5D</span>
-                <span class="price">From ₹42,999</span>
-              </div>
-              <h3>Dubai Highlights</h3>
-              <p>E-visa, central stay, desert safari, and Marina dinner cruise.</p>
-              <button type="button" class="text-link quick-view-btn" data-modal="modal-p5">View details &rarr;</button>
-            </div>
-          </article>
-
-          <article class="dest-card" data-category="flights">
-            <button type="button" class="dest-media quick-view-btn" data-modal="modal-p6" aria-label="View Group Travel Desk">
-              <img src="images/portfolio-flights-hotels.jpg" alt="Executive group travel resort" loading="lazy" />
-            </button>
-            <div class="dest-body">
-              <div class="dest-meta">
-                <span>Group · 10+ Travelers</span>
-                <span class="price">Custom fare</span>
-              </div>
-              <h3>Group &amp; Corporate Desk</h3>
-              <p>Block airfares, hotel rooms, coaches, and GST invoices for teams.</p>
-              <button type="button" class="text-link quick-view-btn" data-modal="modal-p6">View details &rarr;</button>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- SIMPLE TRIP ESTIMATOR -->
-    <section class="section" id="planner">
-      <div class="container planner-container">
-        <div class="section-head">
-          <p class="eyebrow">Trip Estimate</p>
-          <h2 class="section-title">Get a quick ballpark budget</h2>
-          <p class="section-desc">Pick a few preferences to see an estimate, then send it to us on WhatsApp.</p>
-        </div>
-
-        <div class="planner-card">
-          <div class="est-group">
-            <span class="est-label">Trip type</span>
-            <div class="est-options" id="serviceOptions">
-              <button type="button" class="est-btn active" data-title="India Tour" data-base="15000">India Tour</button>
-              <button type="button" class="est-btn" data-title="International Holiday" data-base="45000">International</button>
-              <button type="button" class="est-btn" data-title="Flight + Hotel" data-base="12000">Flight + Hotel</button>
-              <button type="button" class="est-btn" data-title="Honeymoon Package" data-base="60000">Honeymoon</button>
-            </div>
-          </div>
-
-          <div class="est-group">
-            <span class="est-label">Stay category</span>
-            <div class="est-options" id="scaleOptions">
-              <button type="button" class="est-btn active" data-multiplier="1.0" data-scale-name="3-Star Comfort">3-Star</button>
-              <button type="button" class="est-btn" data-multiplier="1.65" data-scale-name="4-Star Boutique">4-Star</button>
-              <button type="button" class="est-btn" data-multiplier="2.5" data-scale-name="5-Star Luxury">5-Star</button>
-            </div>
-          </div>
-
-          <div class="est-group">
-            <span class="est-label">Duration</span>
-            <div class="est-options" id="speedOptions">
-              <button type="button" class="est-btn active" data-multiplier="1.0" data-speed-name="3–4 Nights">3–4 Nights</button>
-              <button type="button" class="est-btn" data-multiplier="1.45" data-speed-name="6–7 Nights">6–7 Nights</button>
-            </div>
-          </div>
-
-          <div class="planner-summary">
-            <div>
-              <div class="est-spec" id="estSpecText">India Tour · 3-Star Comfort · 3–4 Nights</div>
-              <div class="est-note">Approximate starting price. Mention code <strong>SHIV 10%</strong> on WhatsApp.</div>
-            </div>
-            <div class="est-price-wrap">
-              <div class="est-price" id="estPriceDisplay">₹15,000</div>
-              <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="estWhatsAppTrigger">
-                Send on WhatsApp
+            <!-- Poster bottom action bar -->
+            <div class="window-bottombar poster-bottombar">
+              <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="poster-bar-link">
+                <span class="terminal-prompt">★ PROMO:</span>
+                <span class="terminal-text">Mention "SHIV 10%" on WhatsApp &amp; Save Instantly</span>
+                <span class="terminal-cursor">&rarr;</span>
               </a>
             </div>
           </div>
         </div>
+
+        <!-- Hero Text Content (Placed After Poster) -->
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>INSTANT BOOKINGS &bull; FLIGHTS, HOTELS &amp; CURATED TOURS</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-line">EXPLORE.</span>
+            <span class="title-line">EXPERIENCE.</span>
+            <span class="title-line gradient-shine">TRAVEL.</span>
+          </h1>
+
+          <p class="hero-description">
+            Welcome to <strong>Shiv Travels</strong> — your trusted travel partner bridging the gap between
+            <em>handcrafted domestic &amp; international holidays</em>, <em>instant flight &amp; luxury hotel bookings</em>, and <em>24/7 dedicated concierge support</em> for unforgettable stress-free journeys.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="btn primary hero-btn" id="heroBookBtn">
+              <span>✈️ Plan My Trip Now</span>
+              <span class="btn-arrow">&rarr;</span>
+            </a>
+            <a href="#works" class="btn ghost hero-btn">
+              <span>Explore Destinations</span>
+              <span class="btn-indicator">&darr;</span>
+            </a>
+          </div>
+
+          <!-- Quick Trust Badges -->
+          <div class="hero-features-strip">
+            <div class="strip-item">
+              <span class="strip-icon">🗺️</span>
+              <span>Custom Tour Itineraries</span>
+            </div>
+            <div class="strip-item">
+              <span class="strip-icon">⚡</span>
+              <span>Instant Confirmed Tickets</span>
+            </div>
+            <div class="strip-item">
+              <span class="strip-icon">🛡️</span>
+              <span>Zero Hidden Charges</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Live Impact Stats Ticker -->
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">1,500+</div>
+            <div class="stat-label">Happy Travelers &amp; Families</div>
+            <div class="stat-sub">Honeymoons, Solo &amp; Group Departures</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">80+</div>
+            <div class="stat-label">Curated Destinations</div>
+            <div class="stat-sub">India, Islands, Middle East &amp; Europe</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">4.9/5</div>
+            <div class="stat-label">Average Guest Rating</div>
+            <div class="stat-sub">Trusted by Repeat Families &amp; Corporates</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Live Trip Assistance</div>
+            <div class="stat-sub">Direct WhatsApp Support Anywhere</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- PROCESS -->
-    <section class="section section-alt">
+    <!-- THREE CORE PILLARS (THE TRAVEL TRIAD) -->
+    <section class="section pillars-section" id="pillars">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Process</p>
-          <h2 class="section-title">How it works</h2>
+        <div class="section-head text-center">
+          <div class="eyebrow-badge">OUR TRAVEL SERVICES</div>
+          <h2 class="section-title">Everything You Need For a Seamless Journey</h2>
+          <p class="section-subtitle">
+            Most portals leave you guessing with hidden fees and slow support.
+            <strong>Shiv Travels brings everything together</strong> — curated itineraries, unbeatable flight &amp; hotel deals, and live personal assistance from takeoff to return.
+          </p>
         </div>
 
-        <div class="grid-4">
-          <div class="step-item">
-            <span class="step-num">01</span>
-            <h3>Share your dates</h3>
-            <p>Tell us where you want to go, when, and how many people are travelling.</p>
+        <div class="pillars-grid">
+
+          <!-- Pillar 1: Domestic & Spiritual Tours -->
+          <article class="pillar-card pillar-editing">
+            <div class="pillar-accent-bar bar-purple"></div>
+            <div class="pillar-header">
+              <div class="pillar-icon-box box-purple">
+                <span>🏔️</span>
+              </div>
+              <div class="pillar-category">DISCOVER INDIA</div>
+              <h3 class="pillar-title">Domestic &amp; Heritage Tours</h3>
+            </div>
+
+            <p class="pillar-desc">
+              Handpicked stays, private AC cabs, and scenic sightseeing across India’s royal palaces, snow-capped valleys, backwaters, and spiritual destinations.
+            </p>
+
+            <ul class="pillar-list">
+              <li><span class="check">✓</span> <strong>Royal Rajasthan Circuit:</strong> Udaipur lakes, Jaipur forts &amp; Jaisalmer desert camps.</li>
+              <li><span class="check">✓</span> <strong>Kashmir, Ladakh &amp; Himachal:</strong> Dal Lake houseboats, Gulmarg gondola &amp; Manali escapes.</li>
+              <li><span class="check">✓</span> <strong>Kerala &amp; South India:</strong> Munnar tea hills, Alleppey houseboats &amp; beach resorts.</li>
+              <li><span class="check">✓</span> <strong>Goa &amp; Andaman Islands:</strong> Boutique sea-view stays, cruises &amp; water adventures.</li>
+              <li><span class="check">✓</span> <strong>Spiritual &amp; Pilgrimage Yatras:</strong> Char Dham, Varanasi, Vaishno Devi &amp; Ayodhya tours.</li>
+            </ul>
+
+            <div class="pillar-tags">
+              <span class="tag">Kashmir</span>
+              <span class="tag">Rajasthan</span>
+              <span class="tag">Kerala</span>
+              <span class="tag">Himachal</span>
+              <span class="tag">Goa</span>
+            </div>
+
+            <div class="pillar-footer">
+              <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="pillar-action-btn">
+                <span>Book Domestic Tour</span> &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Pillar 2: International Holidays -->
+          <article class="pillar-card pillar-dev highlight-card">
+            <div class="card-featured-tag">MOST REQUESTED</div>
+            <div class="pillar-accent-bar bar-cyan"></div>
+            <div class="pillar-header">
+              <div class="pillar-icon-box box-cyan">
+                <span>🌍</span>
+              </div>
+              <div class="pillar-category">GLOBAL ESCAPES</div>
+              <h3 class="pillar-title">International Holiday Packages</h3>
+            </div>
+
+            <p class="pillar-desc">
+              End-to-end global vacations with visas, flights, boutique hotels, island transfers, and curated excursions tailored to your schedule and budget.
+            </p>
+
+            <ul class="pillar-list">
+              <li><span class="check">✓</span> <strong>Maldives &amp; Bali Retreats:</strong> Overwater pool villas, floating breakfasts &amp; sunset cruises.</li>
+              <li><span class="check">✓</span> <strong>Dubai &amp; Abu Dhabi Luxury:</strong> Burj Khalifa, desert safaris, yacht parties &amp; theme parks.</li>
+              <li><span class="check">✓</span> <strong>Thailand, Singapore &amp; Vietnam:</strong> Island hopping, vibrant city nights &amp; family adventures.</li>
+              <li><span class="check">✓</span> <strong>Europe Multi-Country Tours:</strong> Swiss Alps, Paris, Rome &amp; scenic rail passes.</li>
+              <li><span class="check">✓</span> <strong>Visa &amp; Forex Assistance:</strong> Smooth documentation, e-visa filing &amp; travel insurance.</li>
+            </ul>
+
+            <div class="pillar-tags">
+              <span class="tag">Maldives</span>
+              <span class="tag">Dubai</span>
+              <span class="tag">Bali</span>
+              <span class="tag">Thailand</span>
+              <span class="tag">Europe</span>
+            </div>
+
+            <div class="pillar-footer">
+              <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="pillar-action-btn action-cyan">
+                <span>Book International Tour</span> &rarr;
+              </a>
+            </div>
+          </article>
+
+          <!-- Pillar 3: Flights, Hotels & Transfers -->
+          <article class="pillar-card pillar-marketing">
+            <div class="pillar-accent-bar bar-amber"></div>
+            <div class="pillar-header">
+              <div class="pillar-icon-box box-amber">
+                <span>✈️</span>
+              </div>
+              <div class="pillar-category">INSTANT RESERVATIONS</div>
+              <h3 class="pillar-title">Flights, Hotels &amp; Transfers</h3>
+            </div>
+
+            <p class="pillar-desc">
+              Fast, transparent bookings with wholesale agency fares, complimentary room upgrade requests, and 24/7 rescheduling assistance right on WhatsApp.
+            </p>
+
+            <ul class="pillar-list">
+              <li><span class="check">✓</span> <strong>Domestic &amp; International Flights:</strong> Exclusive lowest-fare deals &amp; priority seat selection.</li>
+              <li><span class="check">✓</span> <strong>4★ &amp; 5★ Luxury Stays:</strong> Handpicked resorts, heritage palaces &amp; city-center hotels.</li>
+              <li><span class="check">✓</span> <strong>Private Airport &amp; City Transfers:</strong> Reliable chauffeur-driven sedans, SUVs &amp; tempo travellers.</li>
+              <li><span class="check">✓</span> <strong>Honeymoon &amp; Surprise Styling:</strong> Flower decor, candlelight dinners &amp; celebration cakes.</li>
+              <li><span class="check">✓</span> <strong>Group &amp; Corporate Bookings:</strong> Custom MICE events, weddings &amp; bulk airline fares.</li>
+            </ul>
+
+            <div class="pillar-tags">
+              <span class="tag">Flights</span>
+              <span class="tag">Luxury Hotels</span>
+              <span class="tag">Transfers</span>
+              <span class="tag">Honeymoon</span>
+              <span class="tag">Group Deals</span>
+            </div>
+
+            <div class="pillar-footer">
+              <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="pillar-action-btn action-amber">
+                <span>Check Best Fare Now</span> &rarr;
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DESTINATIONS SHOWCASE (FILTERABLE PORTFOLIO) -->
+    <section class="section works-section" id="works">
+      <div class="container">
+        <div class="section-head text-center">
+          <div class="eyebrow-badge">CURATED DESTINATIONS</div>
+          <h2 class="section-title">Featured Packages &amp; Experiences</h2>
+          <p class="section-subtitle">
+            Explore our most-loved travel itineraries across heritage India, tropical islands, luxury city escapes, and instant flight-hotel combos.
+          </p>
+
+          <!-- Interactive Filter Tabs -->
+          <div class="filter-tabs-wrapper" role="tablist">
+            <button class="filter-tab active" data-filter="all" role="tab">All Packages <span class="tab-count">6</span></button>
+            <button class="filter-tab" data-filter="domestic" role="tab">🏔️ Domestic <span class="tab-count">2</span></button>
+            <button class="filter-tab" data-filter="international" role="tab">🌍 International <span class="tab-count">2</span></button>
+            <button class="filter-tab" data-filter="flights" role="tab">✈️ Flights &amp; Stays <span class="tab-count">2</span></button>
           </div>
-          <div class="step-item">
-            <span class="step-num">02</span>
-            <h3>Get clear options</h3>
-            <p>Receive handpicked stays, flight routes, and a transparent quote on WhatsApp.</p>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+
+          <!-- Package 1: Domestic Heritage -->
+          <article class="project-card" data-category="domestic">
+            <div class="project-media">
+              <img src="images/portfolio-domestic.jpg" alt="Udaipur Lake Pichola Heritage Palace Sunset" loading="lazy" />
+              <div class="project-badge badge-purple">🏔️ Domestic</div>
+              <div class="project-overlay">
+                <button class="btn quick-view-btn" data-modal="modal-p1">View Itinerary</button>
+              </div>
+            </div>
+            <div class="project-details">
+              <div class="project-meta">
+                <span class="meta-tag">5N / 6D &bull; Private Car</span>
+                <span class="metric-highlight">From ₹18,999</span>
+              </div>
+              <h3 class="project-title">Royal Rajasthan: Udaipur, Jaipur &amp; Jodhpur Trail</h3>
+              <p class="project-excerpt">
+                Lake Pichola boat rides, grand heritage palaces, bustling bazaars, and authentic Rajasthani hospitality with handpicked boutique stays.
+              </p>
+              <div class="project-tools">
+                <span>Heritage Stay</span>
+                <span>Breakfast</span>
+                <span>AC Sedan</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Package 2: International Maldives -->
+          <article class="project-card" data-category="international">
+            <div class="project-media">
+              <img src="images/portfolio-international.jpg" alt="Maldives Overwater Luxury Villas at Sunset" loading="lazy" />
+              <div class="project-badge badge-cyan">🌍 International</div>
+              <div class="project-overlay">
+                <button class="btn quick-view-btn" data-modal="modal-p2">View Itinerary</button>
+              </div>
+            </div>
+            <div class="project-details">
+              <div class="project-meta">
+                <span class="meta-tag">4N / 5D &bull; All-Inclusive</span>
+                <span class="metric-highlight">From ₹64,999</span>
+              </div>
+              <h3 class="project-title">Maldives Overwater Villa Honeymoon &amp; Island Escape</h3>
+              <p class="project-excerpt">
+                Private turquoise lagoon villa, speedboat/seaplane transfers, romantic beach dinner, snorkeling excursions, and floating breakfast included.
+              </p>
+              <div class="project-tools">
+                <span>Water Villa</span>
+                <span>Meals Included</span>
+                <span>Transfers</span>
+                <span>Honeymoon</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Package 3: Domestic Kashmir -->
+          <article class="project-card" data-category="domestic">
+            <div class="project-media">
+              <img src="images/portfolio-mountain.jpg" alt="Snow-capped Himalayan Mountains and Alpine Lake at Sunrise" loading="lazy" />
+              <div class="project-badge badge-purple">🏔️ Domestic</div>
+              <div class="project-overlay">
+                <button class="btn quick-view-btn" data-modal="modal-p3">View Itinerary</button>
+              </div>
+            </div>
+            <div class="project-details">
+              <div class="project-meta">
+                <span class="meta-tag">5N / 6D &bull; Houseboat + Cab</span>
+                <span class="metric-highlight">From ₹21,499</span>
+              </div>
+              <h3 class="project-title">Kashmir &amp; Gulmarg Alpine Paradise Getaway</h3>
+              <p class="project-excerpt">
+                Srinagar Dal Lake Shikara ride, luxury houseboat night, Gulmarg snowy peaks, Pahalgam valleys, and daily breakfast &amp; dinner.
+              </p>
+              <div class="project-tools">
+                <span>Houseboat</span>
+                <span>MAP Meals</span>
+                <span>Private SUV</span>
+                <span>Shikara Ride</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Package 4: Flights & Luxury Resort Combo -->
+          <article class="project-card" data-category="flights">
+            <div class="project-media">
+              <img src="images/portfolio-flights-hotels.jpg" alt="Luxury Coastal Resort Terrace and Flight View" loading="lazy" />
+              <div class="project-badge badge-amber">✈️ Flights &amp; Stays</div>
+              <div class="project-overlay">
+                <button class="btn quick-view-btn" data-modal="modal-p4">View Itinerary</button>
+              </div>
+            </div>
+            <div class="project-details">
+              <div class="project-meta">
+                <span class="meta-tag">3N / 4D &bull; 5★ Beach Stay</span>
+                <span class="metric-highlight">Save Up To 22%</span>
+              </div>
+              <h3 class="project-title">Goa &amp; Coastal 5★ Resort + Direct Flight Combo</h3>
+              <p class="project-excerpt">
+                Round-trip flight tickets bundled with oceanfront boutique resorts, airport pickup, buffet breakfast, and flexible date change options.
+              </p>
+              <div class="project-tools">
+                <span>Return Flights</span>
+                <span>5★ Resort</span>
+                <span>Airport Pickup</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Package 5: International Dubai -->
+          <article class="project-card" data-category="international">
+            <div class="project-media">
+              <img src="images/portfolio-international.jpg" alt="Luxury International Holiday Resort and Desert City Escape" loading="lazy" />
+              <div class="project-badge badge-cyan">🌍 International</div>
+              <div class="project-overlay">
+                <button class="btn quick-view-btn" data-modal="modal-p5">View Itinerary</button>
+              </div>
+            </div>
+            <div class="project-details">
+              <div class="project-meta">
+                <span class="meta-tag">4N / 5D &bull; Visa Included</span>
+                <span class="metric-highlight">From ₹42,999</span>
+              </div>
+              <h3 class="project-title">Dubai Skyline, Desert Safari &amp; Marina Cruise</h3>
+              <p class="project-excerpt">
+                Tourist visa processing, Burj Khalifa 124th floor tickets, BBQ dune-bashing safari, Dubai Frame, and luxury dhow dinner cruise.
+              </p>
+              <div class="project-tools">
+                <span>E-Visa</span>
+                <span>4★ Hotel</span>
+                <span>Desert Safari</span>
+                <span>Cruise</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Package 6: Corporate & Group Flight Desk -->
+          <article class="project-card" data-category="flights">
+            <div class="project-media">
+              <img src="images/portfolio-flights-hotels.jpg" alt="Corporate Group Travel and Executive Resort Booking" loading="lazy" />
+              <div class="project-badge badge-amber">✈️ Group Desk</div>
+              <div class="project-overlay">
+                <button class="btn quick-view-btn" data-modal="modal-p6">View Itinerary</button>
+              </div>
+            </div>
+            <div class="project-details">
+              <div class="project-meta">
+                <span class="meta-tag">10+ Travelers &bull; Wholesale</span>
+                <span class="metric-highlight">Instant Fare Lock</span>
+              </div>
+              <h3 class="project-title">Family, Wedding &amp; Corporate Group Travel Desk</h3>
+              <p class="project-excerpt">
+                Dedicated coordinator for multi-city airline bookings, block hotel inventory, private coaches, and GST-compliant corporate billing.
+              </p>
+              <div class="project-tools">
+                <span>Group Fares</span>
+                <span>Private Coach</span>
+                <span>GST Invoice</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="works-cta-bottom">
+          <p>Looking for a custom destination, flexible dates, or group quote?</p>
+          <a class="btn primary" href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer">
+            <span>💬 Send Your Travel Plan On WhatsApp</span> &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- POPULAR HOTSPOTS & ESSENTIALS MATRIX -->
+    <section class="section arsenal-section" id="arsenal">
+      <div class="container">
+        <div class="section-head text-center">
+          <div class="eyebrow-badge">WHERE WE GO</div>
+          <h2 class="section-title">Popular Circuits &amp; Booking Services</h2>
+          <p class="section-subtitle">
+            From tranquil mountain retreats to bustling global capitals, every route is personally curated for comfort, value, and peace of mind.
+          </p>
+        </div>
+
+        <div class="arsenal-grid">
+
+          <!-- Category 1 -->
+          <div class="arsenal-category-card">
+            <div class="acc-head">
+              <span class="acc-icon">🏔️</span>
+              <h4>Domestic Circuits</h4>
+            </div>
+            <div class="skills-pill-cloud">
+              <span class="skill-pill">Kashmir &amp; Gulmarg</span>
+              <span class="skill-pill">Rajasthan Royal Trail</span>
+              <span class="skill-pill">Kerala Backwaters</span>
+              <span class="skill-pill">Himachal &amp; Manali</span>
+              <span class="skill-pill">Goa Luxury Beaches</span>
+              <span class="skill-pill">Andaman Islands</span>
+              <span class="skill-pill">Char Dham Yatra</span>
+              <span class="skill-pill">Varanasi &amp; Ayodhya</span>
+            </div>
           </div>
-          <div class="step-item">
-            <span class="step-num">03</span>
-            <h3>Confirm easily</h3>
-            <p>Adjust anything you like and receive verified tickets and hotel vouchers.</p>
+
+          <!-- Category 2 -->
+          <div class="arsenal-category-card">
+            <div class="acc-head">
+              <span class="acc-icon">🌍</span>
+              <h4>Global Hotspots</h4>
+            </div>
+            <div class="skills-pill-cloud">
+              <span class="skill-pill">Maldives Overwater</span>
+              <span class="skill-pill">Dubai &amp; Abu Dhabi</span>
+              <span class="skill-pill">Bali &amp; Nusa Penida</span>
+              <span class="skill-pill">Thailand &amp; Phuket</span>
+              <span class="skill-pill">Singapore &amp; Malaysia</span>
+              <span class="skill-pill">Europe Schengen</span>
+              <span class="skill-pill">Vietnam &amp; Da Nang</span>
+              <span class="skill-pill">Sri Lanka Escapes</span>
+            </div>
           </div>
-          <div class="step-item">
-            <span class="step-num">04</span>
-            <h3>Travel relaxed</h3>
-            <p>Stay connected with our team on WhatsApp throughout your entire trip.</p>
+
+          <!-- Category 3 -->
+          <div class="arsenal-category-card">
+            <div class="acc-head">
+              <span class="acc-icon">✈️</span>
+              <h4>Booking Essentials</h4>
+            </div>
+            <div class="skills-pill-cloud">
+              <span class="skill-pill">Domestic &amp; Intl Flights</span>
+              <span class="skill-pill">4★ &amp; 5★ Luxury Hotels</span>
+              <span class="skill-pill">Tourist Visa Filing</span>
+              <span class="skill-pill">Private AC Transfers</span>
+              <span class="skill-pill">Travel Insurance</span>
+              <span class="skill-pill">Honeymoon Room Styling</span>
+              <span class="skill-pill">Corporate &amp; MICE Trips</span>
+              <span class="skill-pill">24/7 WhatsApp Desk</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIQUE FEATURE: INTERACTIVE TRIP ESTIMATOR & ITINERARY BUILDER -->
+    <section class="section estimator-section" id="estimator">
+      <div class="container">
+        <div class="estimator-box">
+          <div class="estimator-header">
+            <div class="eyebrow-badge">INSTANT TRIP ESTIMATOR</div>
+            <h2>Plan &amp; Estimate Your Dream Vacation</h2>
+            <p>
+              Choose your trip preferences below for an instant ballpark budget. One click copies your custom trip brief and opens <strong>Shiv Travels</strong> on WhatsApp!
+            </p>
+          </div>
+
+          <div class="estimator-form" id="estimatorForm">
+
+            <!-- Step 1: Package Type -->
+            <div class="est-group">
+              <label class="est-label">1. Select Travel Package:</label>
+              <div class="est-options-grid" id="serviceOptions">
+                <button type="button" class="est-btn active" data-service="domestic" data-title="Domestic Holiday Tour" data-base="15000">
+                  <span class="e-icon">🏔️</span>
+                  <span class="e-text">Domestic Tour</span>
+                </button>
+                <button type="button" class="est-btn" data-service="international" data-title="International Holiday Package" data-base="45000">
+                  <span class="e-icon">🌍</span>
+                  <span class="e-text">International Tour</span>
+                </button>
+                <button type="button" class="est-btn" data-service="combo" data-title="Flight + Luxury Hotel Combo" data-base="12000">
+                  <span class="e-icon">✈️</span>
+                  <span class="e-text">Flight + Hotel</span>
+                </button>
+                <button type="button" class="est-btn" data-service="honeymoon" data-title="Luxury Honeymoon Escape (Couple)" data-base="60000">
+                  <span class="e-icon">💖</span>
+                  <span class="e-text">Honeymoon Bundle</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Comfort / Stay Category -->
+            <div class="est-group">
+              <label class="est-label">2. Select Stay &amp; Comfort Tier:</label>
+              <div class="est-options-grid" id="scaleOptions">
+                <button type="button" class="est-btn active" data-scale="comfort" data-multiplier="1.0" data-scale-name="3★ Boutique Comfort">
+                  <span class="e-text">🌱 3★ Boutique Comfort</span>
+                </button>
+                <button type="button" class="est-btn" data-scale="premium" data-multiplier="1.65" data-scale-name="4★ Premium Resort">
+                  <span class="e-text">🚀 4★ Premium Resort</span>
+                </button>
+                <button type="button" class="est-btn" data-scale="luxury" data-multiplier="2.5" data-scale-name="5★ VIP Luxury Private">
+                  <span class="e-text">👑 5★ VIP Luxury</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Trip Duration -->
+            <div class="est-group">
+              <label class="est-label">3. Select Trip Duration:</label>
+              <div class="est-options-grid" id="speedOptions">
+                <button type="button" class="est-btn active" data-speed="short" data-multiplier="1.0" data-speed-name="3–4 Nights Getaway">
+                  <span class="e-text">⏱️ Short Escape (3–4 Nights)</span>
+                </button>
+                <button type="button" class="est-btn" data-speed="extended" data-multiplier="1.45" data-speed-name="6–7 Nights Grand Tour">
+                  <span class="e-text">🌟 Grand Tour (6–7 Nights)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Calculation Output Panel -->
+            <div class="est-result-card">
+              <div class="est-summary">
+                <div class="est-sub-title">Selected Trip Plan:</div>
+                <div class="est-spec-summary" id="estSpecText">
+                  Domestic Holiday Tour &bull; 3★ Boutique Comfort &bull; 3–4 Nights Getaway
+                </div>
+              </div>
+
+              <div class="est-price-box">
+                <span class="est-price-label">Estimated Starting Budget (Per Person / Package):</span>
+                <span class="est-price-number" id="estPriceDisplay">₹15,000 / $181</span>
+                <span class="est-price-note">*Final quote includes current 10% OFF welcome offer and exact travel dates.</span>
+              </div>
+
+              <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="btn primary full est-action-btn" id="estWhatsAppTrigger">
+                <span>💬 Get Exact Quote on WhatsApp</span> &rarr;
+              </a>
+            </div>
+
           </div>
         </div>
       </div>
     </section>
 
-    <!-- REVIEWS -->
-    <section class="section">
+    <!-- 4-STEP STREAMLINED WORKFLOW -->
+    <section class="section process-section" id="process">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Reviews</p>
-          <h2 class="section-title">Notes from travelers</h2>
+        <div class="section-head text-center">
+          <div class="eyebrow-badge">HOW IT WORKS</div>
+          <h2 class="section-title">Book Your Dream Trip In 4 Simple Steps</h2>
+          <p class="section-subtitle">
+            No confusing forms or endless call holds — just fast, transparent, personal travel planning directly on WhatsApp.
+          </p>
         </div>
 
-        <div class="grid-3">
-          <div class="card review-card">
-            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <p class="review-text">"Our Maldives honeymoon was completely smooth — villa, transfers, and dinner arranged cleanly at a better rate than online sites."</p>
-            <div class="reviewer">
-              <span class="monogram">AS</span>
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="step-badge">01</div>
+            <h3>Share Your Plan</h3>
+            <p>Message us your preferred destination, approximate travel dates, number of travelers, and comfort budget on WhatsApp.</p>
+          </div>
+
+          <div class="process-step">
+            <div class="step-badge">02</div>
+            <h3>Custom Itinerary</h3>
+            <p>Within minutes, receive handpicked hotel options, flight routes, day-wise sightseeing, and your discounted 10% OFF quote.</p>
+          </div>
+
+          <div class="process-step">
+            <div class="step-badge">03</div>
+            <h3>Confirm &amp; Book</h3>
+            <p>Tweak anything you like until it feels perfect, lock in the lowest fare, and receive verified tickets &amp; hotel vouchers.</p>
+          </div>
+
+          <div class="process-step">
+            <div class="step-badge">04</div>
+            <h3>Travel Stress-Free</h3>
+            <p>Enjoy airport pickups, curated experiences, and round-the-clock live WhatsApp concierge support until you are back home.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT FEEDBACK & SOCIAL PROOF -->
+    <section class="section testimonials-section">
+      <div class="container">
+        <div class="section-head text-center">
+          <div class="eyebrow-badge">TRAVELER STORIES</div>
+          <h2 class="section-title">What Our Happy Travelers Say</h2>
+          <p class="section-subtitle">Real experiences from couples, families, and groups who booked with Shiv Travels.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <p class="t-quote">
+              "Shiv Travels planned our Maldives honeymoon seamlessly! From seaplane transfers to our private sunset dinner and water villa, everything was arranged at a much better price than online portals."
+            </p>
+            <div class="t-author">
+              <div class="t-avatar">🌴</div>
               <div>
-                <strong>Ananya Sharma</strong>
-                <span>Maldives</span>
+                <strong>Ananya &amp; Karan Sharma</strong>
+                <span>Maldives Honeymoon Package</span>
               </div>
             </div>
           </div>
 
-          <div class="card review-card">
-            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <p class="review-text">"Booked Kashmir for eight family members. Great hotels, polite driver, and quick WhatsApp updates every single day."</p>
-            <div class="reviewer">
-              <span class="monogram">VM</span>
+          <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <p class="t-quote">
+              "Booked a 6-day Kashmir family trip for 8 members. Hotels in Srinagar and Gulmarg were spotless, the driver was polite, and our WhatsApp coordinator checked in daily. Truly 24/7 support!"
+            </p>
+            <div class="t-author">
+              <div class="t-avatar">🏔️</div>
               <div>
                 <strong>Vikram Malhotra</strong>
-                <span>Kashmir</span>
+                <span>Kashmir &amp; Gulmarg Family Tour</span>
               </div>
             </div>
           </div>
 
-          <div class="card review-card">
-            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <p class="review-text">"Needed last-minute Dubai flights, hotel, and visas. Everything was locked and confirmed within twenty minutes."</p>
-            <div class="reviewer">
-              <span class="monogram">NP</span>
+          <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <p class="t-quote">
+              "Needed urgent return flights and a 5-star hotel in Dubai with visas. They locked our fares within 20 minutes, applied the 10% welcome discount, and handled every single detail smoothly."
+            </p>
+            <div class="t-author">
+              <div class="t-avatar">✈️</div>
               <div>
                 <strong>Neha Patel</strong>
-                <span>Dubai</span>
+                <span>Dubai Luxury &amp; Flight Booking</span>
               </div>
             </div>
           </div>
@@ -423,135 +813,221 @@
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="section section-alt" id="faq">
+    <!-- FREQUENTLY ASKED QUESTIONS -->
+    <section class="section faq-section" id="faq">
       <div class="container faq-container">
-        <div class="section-head">
-          <p class="eyebrow">FAQ</p>
-          <h2 class="section-title">Common questions</h2>
+        <div class="section-head text-center">
+          <div class="eyebrow-badge">FAQ</div>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-subtitle">Quick, honest answers before you pack your bags.</p>
         </div>
 
         <div class="faq-list">
+
           <div class="faq-item active">
             <button class="faq-question" type="button" aria-expanded="true">
-              <span>How fast do I receive quotes and tickets?</span>
-              <span class="faq-icon">+</span>
+              <span>How quickly will I get my tour quote and flight confirmation?</span>
+              <span class="faq-icon">&plus;</span>
             </button>
             <div class="faq-answer">
-              Flight and hotel quotes are shared within 10–15 minutes on WhatsApp. Custom itineraries usually follow within the hour, and tickets issue immediately after confirmation.
+              Flight and hotel quotes are shared within <strong>10 to 15 minutes</strong> on WhatsApp, and customized domestic or international itineraries arrive the same hour. Tickets are issued instantly upon confirmation.
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" type="button" aria-expanded="false">
-              <span>Can I customize hotels, flights, and sightseeing?</span>
-              <span class="faq-icon">+</span>
+              <span>How do I coordinate bookings and changes during my trip?</span>
+              <span class="faq-icon">&plus;</span>
             </button>
             <div class="faq-answer">
-              Yes. Every itinerary is flexible — upgrade stays, change airlines, add private dinners, or keep days open for leisure.
+              Directly via our <strong>24/7 WhatsApp Desk</strong> (wha.life/shivonlinebook). You always speak to a real travel specialist — never automated bots or endless email queues.
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" type="button" aria-expanded="false">
-              <span>Do you assist with visas and airport transfers?</span>
-              <span class="faq-icon">+</span>
+              <span>Can I customize hotels, flights, meals, and sightseeing in any package?</span>
+              <span class="faq-icon">&plus;</span>
             </button>
             <div class="faq-answer">
-              Yes, we handle tourist e-visas, documentation guidance, private transfers, and travel insurance.
+              100%! Every itinerary is completely flexible. You can upgrade hotels to 4★ or 5★ resorts, pick preferred airlines, add honeymoon room decor, or skip days for relaxed leisure time.
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-question" type="button" aria-expanded="false">
-              <span>How do I claim the 10% welcome discount?</span>
-              <span class="faq-icon">+</span>
+              <span>Do you help with tourist visas, airport transfers, and travel insurance?</span>
+              <span class="faq-icon">&plus;</span>
             </button>
             <div class="faq-answer">
-              Tap any WhatsApp button and mention <strong>SHIV 10%</strong> along with your destination and dates.
+              Yes! We provide complete assistance with tourist e-visas, Schengen documentation guidance, private chauffeur transfers, SIM/forex tips, and comprehensive travel insurance.
             </div>
           </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>How do I claim the 10% OFF welcome offer right now?</span>
+              <span class="faq-icon">&plus;</span>
+            </button>
+            <div class="faq-answer">
+              Simply tap any <strong>WhatsApp</strong> button on this page and mention <strong>"SHIV 10%"</strong> along with your destination and travel dates. Our desk will apply the discount to your custom quote immediately!
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="section" id="contact">
+    <!-- DIRECT CONTACT / ACTION SECTION -->
+    <section class="section contact-section" id="contact">
       <div class="container">
-        <div class="contact-card">
-          <div class="contact-left">
-            <p class="eyebrow">Contact</p>
-            <h2 class="section-title">Plan your next trip with us</h2>
-            <p class="contact-desc">Message directly on WhatsApp for quick quotes, flight fares, or a custom itinerary.</p>
-            <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="wa-link-box">
-              <span class="wa-dot"></span>
-              <span>wha.life/shivonlinebook</span>
-              <span class="arrow">&rarr;</span>
-            </a>
+        <div class="contact-box-grid">
+
+          <div class="contact-info-col">
+            <div class="eyebrow-badge">START YOUR JOURNEY</div>
+            <h2 class="contact-heading">Ready To Pack Your Bags For Your Next Escape?</h2>
+            <p class="contact-desc">
+              Whether you need a last-minute flight deal, a dreamy honeymoon villa, or a complete family vacation plan, our travel specialists are online right now.
+            </p>
+
+            <div class="contact-perks">
+              <div class="perk-item">
+                <span class="perk-icon">⚡</span>
+                <span>Fast response time (Usually under 10 minutes)</span>
+              </div>
+              <div class="perk-item">
+                <span class="perk-icon">🤝</span>
+                <span>1-on-1 Dedicated Trip Coordinator at Shiv Travels</span>
+              </div>
+              <div class="perk-item">
+                <span class="perk-icon">🎯</span>
+                <span>Transparent pricing &amp; verified vouchers with zero hidden fees</span>
+              </div>
+            </div>
+
+            <div class="direct-channels">
+              <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="channel-card active-channel">
+                <div class="ch-icon">💬</div>
+                <div>
+                  <div class="ch-title">Instant WhatsApp Desk</div>
+                  <div class="ch-value">wha.life/shivonlinebook &bull; Click to book directly</div>
+                </div>
+              </a>
+            </div>
           </div>
 
-          <div class="contact-right">
-            <p class="preset-label">Quick topic</p>
-            <div class="preset-list">
-              <button type="button" class="preset-btn active" data-topic="India Tour Package">India tour package</button>
-              <button type="button" class="preset-btn" data-topic="International Holiday / Honeymoon">International / Honeymoon</button>
-              <button type="button" class="preset-btn" data-topic="Flights & Hotel Booking">Flights &amp; hotel deals</button>
+          <div class="contact-cta-card">
+            <div class="card-inner-box">
+              <div class="cta-avatar-header">
+                <div class="avatar-ring">
+                  <img src="images/shiv-travels-logo.jpg" alt="Shiv Travels" class="avatar-logo-img" />
+                </div>
+                <div>
+                  <h3>Shiv Travels</h3>
+                  <span class="online-status">🟢 Online &bull; Ready to plan your trip</span>
+                </div>
+              </div>
+
+              <p class="cta-card-pitch">
+                Share your destination, rough dates, and traveler count. Get a personalized day-wise itinerary and best available rate with our <strong>10% OFF welcome offer</strong>.
+              </p>
+
+              <div class="preset-triggers">
+                <span class="preset-title">Select quick trip to inquire:</span>
+                <button type="button" class="preset-btn" data-topic="Domestic Tour (Kashmir / Rajasthan / Goa)">🏔️ Domestic Tour Package</button>
+                <button type="button" class="preset-btn" data-topic="International Holiday (Maldives / Dubai / Bali)">🌍 International / Honeymoon</button>
+                <button type="button" class="preset-btn" data-topic="Flights &amp; Luxury Hotel Booking">✈️ Flights &amp; Hotel Deals</button>
+              </div>
+
+              <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="btn primary full cta-main-btn" id="directConnectBtn">
+                <span>💬 Open WhatsApp Chat (10% OFF)</span> &rarr;
+              </a>
             </div>
-            <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full" id="directConnectBtn">
-              Open WhatsApp Chat
-            </a>
           </div>
+
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Minimal Footer -->
+  <!-- FOOTER -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="images/shiv-travels-logo.jpg" alt="Shiv Travels" class="brand-logo" />
-        <span>Shiv Travels</span>
+    <div class="container footer-content">
+      <div class="footer-col-brand">
+        <div class="brand">
+          <img src="images/shiv-travels-logo.jpg" alt="Shiv Travels Logo" class="brand-logo-img" />
+          <span class="brand-text">SHIV<span class="brand-highlight">TRAVELS</span></span>
+          <span class="brand-tag">ONLINE BOOK</span>
+        </div>
+        <p class="footer-tagline">
+          Crafting unforgettable domestic &amp; international journeys, instant flight &amp; luxury hotel reservations, and stress-free travel experiences with 24/7 WhatsApp concierge support.
+        </p>
       </div>
 
-      <div class="footer-links">
-        <a href="#services">Services</a>
-        <a href="#destinations">Destinations</a>
-        <a href="#planner">Estimate</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <div class="footer-col-nav">
+        <h4>Navigation</h4>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#poster-offer">10% OFF Offer</a>
+          <a href="#pillars">Services</a>
+          <a href="#works">Destinations</a>
+          <a href="#arsenal">Hotspots</a>
+          <a href="#estimator">Trip Estimator</a>
+        </div>
       </div>
 
-      <div class="footer-copy">&copy; 2026 Shiv Travels</div>
+      <div class="footer-col-services">
+        <h4>Bookings</h4>
+        <div class="footer-links">
+          <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer">Domestic &amp; Spiritual Tours</a>
+          <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer">International Holidays</a>
+          <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer">Flights &amp; Luxury Hotels</a>
+          <a href="https://wha.life/shivonlinebook" target="_blank" rel="noopener noreferrer">Direct WhatsApp Desk (24/7)</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <div>&copy; 2026 SHIV TRAVELS ONLINE BOOK. All Rights Reserved.</div>
+      <div class="footer-back-top">
+        <a href="#siteHeader">Back to Top &uarr;</a>
+      </div>
     </div>
   </footer>
 
-  <!-- Subtle Floating WhatsApp Pill (Bottom Right) -->
-  <a
-    class="floating-wa"
-    href="https://wha.life/shivonlinebook"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Chat with Shiv Travels on WhatsApp"
-  >
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.41a8.17 8.17 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24h-.18zm4.56 11.59c-.25-.13-1.48-.73-1.71-.81-.23-.09-.4-.13-.57.13-.17.25-.66.81-.81.98-.15.17-.3.19-.55.07-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.3.38-.44.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.57-1.37-.78-1.88-.2-.49-.41-.43-.57-.44l-.49-.01c-.17 0-.45.06-.68.32-.23.25-.89.87-.89 2.12s.91 2.46 1.04 2.63c.13.17 1.79 2.74 4.34 3.84.61.26 1.08.42 1.45.54.61.19 1.16.17 1.6.1.49-.07 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.11-.23-.17-.48-.3z"/>
-    </svg>
-    <span>WhatsApp</span>
-  </a>
+  <!-- STATIC / FIXED FLOATING WHATSAPP PILL -->
+  <aside class="sticky-whatsapp-pill-wrapper" id="floatingDock" style="position: fixed; bottom: 24px; left: 0; right: 0; width: 100%; z-index: 999999; display: flex; justify-content: center; align-items: center; pointer-events: none; margin: 0 auto;">
+    <a
+      class="sticky-whatsapp-pill"
+      id="whatsapp_btn"
+      href="https://wha.life/shivonlinebook"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Book Trip on WhatsApp • 10% OFF"
+      style="pointer-events: auto; display: inline-flex; align-items: center; justify-content: center;"
+    >
+      <svg class="wa-pill-icon" viewBox="0 0 24 24" fill="currentColor" style="pointer-events: none;">
+        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.41a8.17 8.17 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24h-.18zm4.56 11.59c-.25-.13-1.48-.73-1.71-.81-.23-.09-.4-.13-.57.13-.17.25-.66.81-.81.98-.15.17-.3.19-.55.07-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.3.38-.44.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.57-1.37-.78-1.88-.2-.49-.41-.43-.57-.44l-.49-.01c-.17 0-.45.06-.68.32-.23.25-.89.87-.89 2.12s.91 2.46 1.04 2.63c.13.17 1.79 2.74 4.34 3.84.61.26 1.08.42 1.45.54.61.19 1.16.17 1.6.1.49-.07 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.11-.23-.17-.48-.3z"/>
+      </svg>
+      <span class="pill-text" style="pointer-events: none;">Book Now on WhatsApp</span>
+    </a>
+  </aside>
 
-  <!-- Itinerary Modal -->
+  <!-- QUICK VIEW MODAL DIALOGS FOR ITINERARIES -->
   <div class="modal-backdrop" id="caseStudyModal" aria-hidden="true">
-    <div class="modal-dialog" role="dialog" aria-modal="true">
-      <button class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
-      <div id="modalDynamicContent"></div>
+    <div class="modal-dialog">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close Itinerary Details">&times;</button>
+      <div class="modal-body" id="modalDynamicContent">
+        <!-- Injected via script.js -->
+      </div>
     </div>
   </div>
 
-  <!-- Copy Toast -->
+  <!-- Copy confirmation toast -->
   <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=minimal-teal-v2"></script>
+  <!-- JavaScript -->
+  <script src="script.js?v=travel-gold-v1"></script>
 </body>
 </html>
