@@ -1,9 +1,8 @@
 // ==========================================================================
-// SHIV TRAVELS ONLINE BOOK - CORE LOGIC & INTERACTIONS
+// SHIV TRAVELS — MINIMAL INTERACTIONS
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-
   const WA_BASE_URL = 'https://wha.life/shivonlinebook';
   const copyToast = document.getElementById('copyToast');
   let toastTimer = null;
@@ -13,217 +12,153 @@ document.addEventListener('DOMContentLoaded', () => {
     copyToast.textContent = message;
     copyToast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      copyToast.classList.remove('show');
-    }, 3200);
+    toastTimer = setTimeout(() => copyToast.classList.remove('show'), 2800);
   }
 
-  function copyTripBrief(text) {
+  function copyBrief(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('Trip details copied! Paste in WhatsApp chat.');
-      }).catch(() => {});
+      navigator.clipboard.writeText(text)
+        .then(() => showToast('Trip details copied — paste in WhatsApp.'))
+        .catch(() => {});
     }
   }
 
-  // ------------------------------------------------------------------------
-  // 1. STICKY HEADER & SCROLL BEHAVIOR
-  // ------------------------------------------------------------------------
+  // Sticky header shadow
   const header = document.getElementById('siteHeader');
   window.addEventListener('scroll', () => {
-    if (!header) return;
-    if (window.scrollY > 40) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
+    if (header) header.classList.toggle('scrolled', window.scrollY > 24);
   });
 
-  // ------------------------------------------------------------------------
-  // 2. MOBILE MENU DRAWER
-  // ------------------------------------------------------------------------
+  // Mobile menu
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
-  const mobileLinks = document.querySelectorAll('.m-link');
-
   if (mobileMenuBtn && mobileDrawer) {
     mobileMenuBtn.addEventListener('click', () => {
-      mobileDrawer.classList.toggle('active');
+      const open = mobileDrawer.classList.toggle('active');
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
     });
-
-    mobileLinks.forEach(link => {
+    document.querySelectorAll('.m-link').forEach(link => {
       link.addEventListener('click', () => {
         mobileDrawer.classList.remove('active');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
       });
     });
   }
 
-  // ------------------------------------------------------------------------
-  // 3. FILTERABLE DESTINATIONS SHOWCASE
-  // ------------------------------------------------------------------------
+  // Destination filter tabs
   const filterTabs = document.querySelectorAll('.filter-tab');
-  const projectCards = document.querySelectorAll('.project-card');
-
+  const destCards = document.querySelectorAll('.dest-card');
   filterTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       const filter = tab.getAttribute('data-filter');
-
       filterTabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-
-      projectCards.forEach(card => {
-        const category = card.getAttribute('data-category');
-        if (filter === 'all' || category === filter) {
-          card.classList.remove('hidden');
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(12px)';
-          setTimeout(() => {
-            card.style.transition = 'all 0.35s ease';
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, 40);
-        } else {
-          card.classList.add('hidden');
-        }
+      destCards.forEach(card => {
+        const match = filter === 'all' || card.getAttribute('data-category') === filter;
+        card.classList.toggle('hidden', !match);
       });
     });
   });
 
-  // ------------------------------------------------------------------------
-  // 4. INTERACTIVE ITINERARY MODALS
-  // ------------------------------------------------------------------------
+  // Itinerary quick-view modal
   const modalBackdrop = document.getElementById('caseStudyModal');
   const modalContent = document.getElementById('modalDynamicContent');
   const modalCloseBtn = document.getElementById('modalCloseBtn');
-  const quickViewBtns = document.querySelectorAll('.quick-view-btn');
 
-  const itineraryData = {
+  const itineraries = {
     'modal-p1': {
-      title: 'Royal Rajasthan: Udaipur, Jaipur & Jodhpur Trail',
-      category: '🏔️ Domestic Heritage Tour',
-      badgeClass: 'badge-purple',
+      title: 'Royal Rajasthan',
+      tag: 'India · 5N / 6D',
       image: 'images/portfolio-domestic.jpg',
-      overview: '5 Nights / 6 Days covering Jaipur’s Amber Fort, Jodhpur’s Mehrangarh Citadel, and Udaipur’s romantic Lake Pichola with private AC chauffeur transfers.',
-      highlights: 'Sunset boat cruise on Lake Pichola, authentic Rajasthani cultural dinner, boutique heritage havelis with daily breakfast, and zero-rush guided sightseeing.',
-      inclusions: 'Heritage Hotels • Daily Breakfast • Private AC Sedan • Sightseeing • Taxes',
-      pricing: 'Starting ₹18,999 per person (Flat 10% OFF welcome offer applicable).'
+      overview: 'Jaipur, Jodhpur, and Udaipur with heritage hotels, breakfast, and private AC car transfers.',
+      includes: 'Heritage stays, daily breakfast, private sedan, guided sightseeing.',
+      price: 'From ₹18,999 per person (mention SHIV 10% for welcome discount).'
     },
     'modal-p2': {
-      title: 'Maldives Overwater Villa Honeymoon & Island Escape',
-      category: '🌍 International Island Escape',
-      badgeClass: 'badge-cyan',
+      title: 'Maldives Escape',
+      tag: 'International · 4N / 5D',
       image: 'images/portfolio-international.jpg',
-      overview: '4 Nights / 5 Days in a turquoise private lagoon overwater villa designed for couples seeking privacy, luxury, and crystal-clear waters.',
-      highlights: 'Round-trip speedboat/seaplane transfers, floating breakfast, romantic candlelit beach dinner, snorkeling gear, and special honeymoon bed decor.',
-      inclusions: 'Overwater Villa • All-Inclusive Meals • Airport Transfers • Honeymoon Perks',
-      pricing: 'Starting ₹64,999 per person (Custom flight & villa upgrades available).'
+      overview: 'Overwater villa stay in a calm turquoise lagoon with airport transfers and romantic dining.',
+      includes: 'Water villa, meals, speedboat or seaplane transfers, honeymoon perks.',
+      price: 'From ₹64,999 per person.'
     },
     'modal-p3': {
-      title: 'Kashmir & Gulmarg Alpine Paradise Getaway',
-      category: '🏔️ Domestic Mountain Tour',
-      badgeClass: 'badge-purple',
+      title: 'Kashmir & Gulmarg',
+      tag: 'India · 5N / 6D',
       image: 'images/portfolio-mountain.jpg',
-      overview: '5 Nights / 6 Days exploring Srinagar’s Mughal Gardens, Dal Lake houseboat living, snow-covered Gulmarg meadows, and serene Pahalgam valleys.',
-      highlights: 'Complimentary 1-hour Shikara ride, private SUV for all mountain transfers, cozy heated hotels, and breakfast + dinner included every day.',
-      inclusions: '4 Nights Hotel + 1 Night Houseboat • MAP Meals • Private SUV • Shikara Ride',
-      pricing: 'Starting ₹21,499 per person (Seasonal Gondola slots assisted).'
+      overview: 'Srinagar, Dal Lake houseboat night, Gulmarg snow peaks, and Pahalgam valleys.',
+      includes: '4N hotel + 1N houseboat, breakfast & dinner, private SUV, Shikara ride.',
+      price: 'From ₹21,499 per person.'
     },
     'modal-p4': {
-      title: 'Goa & Coastal 5★ Resort + Direct Flight Combo',
-      category: '✈️ Flights & Luxury Stays',
-      badgeClass: 'badge-amber',
+      title: 'Goa Resort + Flights',
+      tag: 'Combo · 3N / 4D',
       image: 'images/portfolio-flights-hotels.jpg',
-      overview: '3 Nights / 4 Days effortless beach break combining discounted round-trip flights with handpicked oceanfront 5-star boutique resorts.',
-      highlights: 'Instant confirmed flight tickets, airport pickup & drop, infinity pool access, lavish buffet breakfast, and flexible date rescheduling support.',
-      inclusions: 'Return Flights • 5★ Beach Resort • Airport Transfers • Daily Breakfast',
-      pricing: 'Save up to 22% compared to booking flights and resorts separately.'
+      overview: 'Round-trip flights bundled with oceanfront boutique stays and airport transfers.',
+      includes: 'Return flights, 4/5-star resort, airport pickup, daily breakfast.',
+      price: 'Save up to 22% vs separate bookings.'
     },
     'modal-p5': {
-      title: 'Dubai Skyline, Desert Safari & Marina Cruise',
-      category: '🌍 International City Luxury',
-      badgeClass: 'badge-cyan',
+      title: 'Dubai Highlights',
+      tag: 'International · 4N / 5D',
       image: 'images/portfolio-international.jpg',
-      overview: '4 Nights / 5 Days packed with iconic Dubai experiences, shopping districts, golden desert thrills, and glamorous evening cruises.',
-      highlights: 'Tourist e-visa filing, Burj Khalifa At The Top tickets, 4x4 dune bashing with BBQ dinner, Marina Dhow Cruise, and guided city tour.',
-      inclusions: 'E-Visa • 4★ Central Hotel • Desert Safari • Marina Cruise • Transfers',
-      pricing: 'Starting ₹42,999 per person (Add Abu Dhabi Ferrari World on request).'
+      overview: 'City sightseeing, Burj Khalifa, desert safari BBQ, and Marina dhow dinner cruise.',
+      includes: 'Tourist e-visa, central 4-star hotel, transfers, safari & cruise.',
+      price: 'From ₹42,999 per person.'
     },
     'modal-p6': {
-      title: 'Family, Wedding & Corporate Group Travel Desk',
-      category: '✈️ Wholesale Group Booking',
-      badgeClass: 'badge-amber',
+      title: 'Group & Corporate Desk',
+      tag: 'Group · 10+ Travelers',
       image: 'images/portfolio-flights-hotels.jpg',
-      overview: 'Dedicated end-to-end travel logistics for 10 to 200+ travelers including destination weddings, corporate offsites, and multi-generational family reunions.',
-      highlights: 'Locked wholesale group airfares, adjacent hotel room blocks, luxury coaches, event coordination, and transparent GST billing.',
-      inclusions: 'Group Airfares • Block Hotels • Private Coaches • Dedicated Manager • GST Invoice',
-      pricing: 'Instant custom proposal on WhatsApp based on headcount and route.'
+      overview: 'End-to-end bookings for family reunions, destination weddings, and team offsites.',
+      includes: 'Wholesale airfares, room blocks, coaches, dedicated coordinator, GST invoice.',
+      price: 'Custom quote on WhatsApp.'
     }
   };
 
-  quickViewBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const modalId = btn.getAttribute('data-modal');
-      const data = itineraryData[modalId];
-
-      if (data && modalBackdrop && modalContent) {
-        const waBrief = `Hi Shiv Travels! I want details for the package: ${data.title} (Code: SHIV 10%).`;
-        modalContent.innerHTML = `
-          <div class="modal-tag ${data.badgeClass}">${data.category}</div>
-          <h3>${data.title}</h3>
-
-          <div style="border-radius: 12px; overflow: hidden; margin-bottom: 20px; aspect-ratio: 16/9;">
-            <img src="${data.image}" alt="${data.title}" style="width:100%; height:100%; object-fit:cover;" />
-          </div>
-
-          <div class="modal-section">
-            <h4>Trip Overview</h4>
-            <p>${data.overview}</p>
-          </div>
-
-          <div class="modal-section">
-            <h4>Key Highlights</h4>
-            <p>${data.highlights}</p>
-          </div>
-
-          <div class="modal-section">
-            <h4>Package Inclusions</h4>
-            <p style="font-family: var(--font-mono); color: var(--accent-gold);">${data.inclusions}</p>
-          </div>
-
-          <div class="modal-section">
-            <h4>Pricing &amp; Offer</h4>
-            <p style="font-weight: 700; color: var(--text-primary);">${data.pricing}</p>
-          </div>
-
-          <div class="modal-actions">
-            <a href="${WA_BASE_URL}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="btn primary full"
-               id="modalWaBookBtn">
-              💬 Book This Itinerary on WhatsApp &rarr;
-            </a>
-          </div>
-        `;
-
-        const modalWaBookBtn = document.getElementById('modalWaBookBtn');
-        if (modalWaBookBtn) {
-          modalWaBookBtn.addEventListener('click', () => copyTripBrief(waBrief));
-        }
-
-        modalBackdrop.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
-    });
-  });
-
-  const closeModal = () => {
+  function closeModal() {
     if (modalBackdrop) {
       modalBackdrop.classList.remove('active');
       document.body.style.overflow = '';
     }
-  };
+  }
+
+  document.querySelectorAll('.quick-view-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const data = itineraries[btn.getAttribute('data-modal')];
+      if (!data || !modalBackdrop || !modalContent) return;
+      const msg = `Hi Shiv Travels, please share details for ${data.title} (SHIV 10%).`;
+
+      modalContent.innerHTML = `
+        <div class="modal-tag">${data.tag}</div>
+        <h3>${data.title}</h3>
+        <img src="${data.image}" alt="${data.title}" class="modal-img" />
+        <div class="modal-block">
+          <h4>Overview</h4>
+          <p>${data.overview}</p>
+        </div>
+        <div class="modal-block">
+          <h4>Included</h4>
+          <p>${data.includes}</p>
+        </div>
+        <div class="modal-block">
+          <h4>Pricing</h4>
+          <p><strong>${data.price}</strong></p>
+        </div>
+        <div class="modal-actions">
+          <a href="${WA_BASE_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full" id="modalWaBtn">
+            Ask on WhatsApp
+          </a>
+        </div>
+      `;
+
+      const modalWaBtn = document.getElementById('modalWaBtn');
+      if (modalWaBtn) modalWaBtn.addEventListener('click', () => copyBrief(msg));
+
+      modalBackdrop.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+  });
 
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
   if (modalBackdrop) {
@@ -231,168 +166,97 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.target === modalBackdrop) closeModal();
     });
   }
-
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeModal();
   });
 
-  // ------------------------------------------------------------------------
-  // 5. INTERACTIVE TRIP ESTIMATOR & SCOPE BUILDER
-  // ------------------------------------------------------------------------
-  const serviceBtns = document.querySelectorAll('#serviceOptions .est-btn');
-  const scaleBtns = document.querySelectorAll('#scaleOptions .est-btn');
-  const speedBtns = document.querySelectorAll('#speedOptions .est-btn');
-
-  const specText = document.getElementById('estSpecText');
-  const priceDisplay = document.getElementById('estPriceDisplay');
-  const estWhatsAppTrigger = document.getElementById('estWhatsAppTrigger');
-
-  let currentEst = {
-    service: 'domestic',
-    serviceTitle: 'Domestic Holiday Tour',
-    basePrice: 15000,
-    scale: 'comfort',
-    scaleName: '3★ Boutique Comfort',
-    scaleMultiplier: 1.0,
-    speed: 'short',
-    speedName: '3–4 Nights Getaway',
-    speedMultiplier: 1.0
+  // Trip estimator
+  const state = {
+    title: 'India Tour',
+    base: 15000,
+    scaleName: '3-Star Comfort',
+    scaleMult: 1.0,
+    speedName: '3–4 Nights',
+    speedMult: 1.0
   };
 
-  let latestWaMsg = '';
+  const specEl = document.getElementById('estSpecText');
+  const priceEl = document.getElementById('estPriceDisplay');
+  const estWaBtn = document.getElementById('estWhatsAppTrigger');
+  let latestMsg = '';
 
   function updateEstimator() {
-    const rawPrice = Math.round(currentEst.basePrice * currentEst.scaleMultiplier * currentEst.speedMultiplier);
-    const inrFormatted = rawPrice.toLocaleString('en-IN');
-    const usdEstimate = Math.round(rawPrice / 83);
-
-    if (specText) {
-      specText.textContent = `${currentEst.serviceTitle} • ${currentEst.scaleName} • ${currentEst.speedName}`;
-    }
-
-    if (priceDisplay) {
-      priceDisplay.textContent = `₹${inrFormatted} / $${usdEstimate}`;
-    }
-
-    latestWaMsg = `Hi Shiv Travels! I want to book this trip (Offer: SHIV 10%):
-• Package: ${currentEst.serviceTitle}
-• Stay Tier: ${currentEst.scaleName}
-• Duration: ${currentEst.speedName}
-• Estimated Budget: ₹${inrFormatted} ($${usdEstimate})
-Please share the best itinerary and discounted quote!`;
-
-    if (estWhatsAppTrigger) {
-      estWhatsAppTrigger.href = WA_BASE_URL;
-    }
+    const total = Math.round(state.base * state.scaleMult * state.speedMult);
+    const formatted = total.toLocaleString('en-IN');
+    if (specEl) specEl.textContent = `${state.title} · ${state.scaleName} · ${state.speedName}`;
+    if (priceEl) priceEl.textContent = `₹${formatted}`;
+    latestMsg = `Hi Shiv Travels, looking for an estimate (SHIV 10%):\n• Trip: ${state.title}\n• Stay: ${state.scaleName}\n• Duration: ${state.speedName}\n• Approx budget: ₹${formatted}`;
   }
 
-  if (estWhatsAppTrigger) {
-    estWhatsAppTrigger.addEventListener('click', () => {
-      if (latestWaMsg) copyTripBrief(latestWaMsg);
-    });
-  }
-
-  serviceBtns.forEach(btn => {
+  document.querySelectorAll('#serviceOptions .est-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      serviceBtns.forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#serviceOptions .est-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      currentEst.service = btn.getAttribute('data-service');
-      currentEst.serviceTitle = btn.getAttribute('data-title');
-      currentEst.basePrice = parseFloat(btn.getAttribute('data-base')) || 15000;
+      state.title = btn.getAttribute('data-title');
+      state.base = parseFloat(btn.getAttribute('data-base')) || 15000;
       updateEstimator();
     });
   });
 
-  scaleBtns.forEach(btn => {
+  document.querySelectorAll('#scaleOptions .est-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      scaleBtns.forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#scaleOptions .est-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      currentEst.scale = btn.getAttribute('data-scale');
-      currentEst.scaleName = btn.getAttribute('data-scale-name');
-      currentEst.scaleMultiplier = parseFloat(btn.getAttribute('data-multiplier')) || 1.0;
+      state.scaleName = btn.getAttribute('data-scale-name');
+      state.scaleMult = parseFloat(btn.getAttribute('data-multiplier')) || 1.0;
       updateEstimator();
     });
   });
 
-  speedBtns.forEach(btn => {
+  document.querySelectorAll('#speedOptions .est-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      speedBtns.forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#speedOptions .est-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      currentEst.speed = btn.getAttribute('data-speed');
-      currentEst.speedName = btn.getAttribute('data-speed-name');
-      currentEst.speedMultiplier = parseFloat(btn.getAttribute('data-multiplier')) || 1.0;
+      state.speedName = btn.getAttribute('data-speed-name');
+      state.speedMult = parseFloat(btn.getAttribute('data-multiplier')) || 1.0;
       updateEstimator();
     });
   });
 
+  if (estWaBtn) estWaBtn.addEventListener('click', () => copyBrief(latestMsg));
   updateEstimator();
 
-  // ------------------------------------------------------------------------
-  // 6. CONTACT SECTION PRESET TOPIC BUTTONS
-  // ------------------------------------------------------------------------
+  // Contact quick topics
   const presetBtns = document.querySelectorAll('.preset-btn');
-  const directConnectBtn = document.getElementById('directConnectBtn');
-  let selectedTopicMsg = 'Hi Shiv Travels! I want to plan my next trip and claim the 10% OFF welcome offer.';
+  const directBtn = document.getElementById('directConnectBtn');
+  let contactMsg = 'Hi Shiv Travels, I want to inquire about an India Tour Package (SHIV 10%).';
 
   presetBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      presetBtns.forEach(b => {
-        b.style.borderColor = 'var(--border-light)';
-        b.style.background = '#ffffff';
-      });
-      btn.style.borderColor = 'var(--accent-gold)';
-      btn.style.background = '#fef3c7';
+      presetBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      contactMsg = `Hi Shiv Travels, I want to inquire about ${btn.getAttribute('data-topic')} (SHIV 10%).`;
+    });
+  });
 
-      const topic = btn.getAttribute('data-topic');
-      selectedTopicMsg = `Hi Shiv Travels! I would like to inquire about ${topic} (Code: SHIV 10%).`;
-      if (directConnectBtn) {
-        directConnectBtn.href = WA_BASE_URL;
+  if (directBtn) directBtn.addEventListener('click', () => copyBrief(contactMsg));
+
+  // FAQ accordion
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(item => {
+    const q = item.querySelector('.faq-question');
+    if (!q) return;
+    q.addEventListener('click', () => {
+      const wasActive = item.classList.contains('active');
+      faqItems.forEach(other => {
+        other.classList.remove('active');
+        const otherQ = other.querySelector('.faq-question');
+        if (otherQ) otherQ.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasActive) {
+        item.classList.add('active');
+        q.setAttribute('aria-expanded', 'true');
       }
     });
   });
-
-  if (directConnectBtn) {
-    directConnectBtn.addEventListener('click', () => {
-      copyTripBrief(selectedTopicMsg);
-    });
-  }
-
-  // ------------------------------------------------------------------------
-  // 7. FAQ ACCORDION INTERACTION
-  // ------------------------------------------------------------------------
-  const faqItems = document.querySelectorAll('.faq-item');
-  faqItems.forEach(item => {
-    const questionBtn = item.querySelector('.faq-question');
-    if (questionBtn) {
-      questionBtn.addEventListener('click', () => {
-        const isActive = item.classList.contains('active');
-
-        faqItems.forEach(other => {
-          if (other !== item) {
-            other.classList.remove('active');
-            const otherBtn = other.querySelector('.faq-question');
-            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
-          }
-        });
-
-        if (isActive) {
-          item.classList.remove('active');
-          questionBtn.setAttribute('aria-expanded', 'false');
-        } else {
-          item.classList.add('active');
-          questionBtn.setAttribute('aria-expanded', 'true');
-        }
-      });
-    }
-  });
-
-  // ------------------------------------------------------------------------
-  // 8. FLOATING WHATSAPP BUTTON VISIBILITY
-  // ------------------------------------------------------------------------
-  const floatingDock = document.getElementById('floatingDock');
-  if (floatingDock) {
-    floatingDock.style.opacity = '1';
-    floatingDock.style.visibility = 'visible';
-  }
-
 });
